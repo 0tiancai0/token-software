@@ -43,3 +43,5 @@ examples/                   示例入口
 ## 开发说明
 
 语言、依赖、接口细节和运行步骤将在实现方案确定后补充。
+
+第一次认领开发任务时，请按[成员协作指南](docs/collaboration.md)从 Linear 的 `TOK` 团队建立分支、提交 PR 并交接验证结果。使用编程助手时请先读[仓库工作约定](AGENTS.md)。共享接口的讨论和评审记录放在 [Token 契约草案](docs/contracts/token_schema.md)。
