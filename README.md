@@ -43,6 +43,11 @@ examples/                   示例入口
 
 在仓库根目录运行。已配置好本机环境时，只需执行以下命令。第二条可以换成自己的指令。
 
+
+语言、依赖、接口细节和运行步骤将在实现方案确定后补充。
+
+第一次认领开发任务时，请按[成员协作指南](docs/collaboration.md)从 Linear 的 `TOK` 团队建立分支、提交 PR 并交接验证结果。使用编程助手时请先读[仓库工作约定](AGENTS.md)。共享接口的讨论和评审记录放在 [Token 契约草案](docs/contracts/token_schema.md)。
+
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m examples.text_demo --qwen
 .\.venv\Scripts\python.exe -X utf8 -m examples.text_demo --qwen "机器人发现目标"
@@ -76,3 +81,4 @@ python -m examples.text_demo "机器人发现目标" "请确认前方是否有�
 示例在本机用两个 UDP 端口收发消息。发送端调用 `pack_text(指令)`，接收端将完整消息交给 `unpack_text(消息)`。一次发送对应一条消息。双方共用[词表和编解码实现](src/common/protocol/text_tokens.py)。
 
 实验词表将 11 个常用短语各编码为一个字节，其他内容沿用 UTF-8。每条消息另带 1 字节版本号和 2 字节载荷长度。输出的发送字节数包含这 3 字节，不含 UDP、IP 等网络开销或词表分发成本。对比时先看载荷，再看加上消息头后的大小。词表命中少的短句可能比直接发原文更大。
+
