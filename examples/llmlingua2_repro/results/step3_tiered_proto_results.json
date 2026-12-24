@@ -1,0 +1,420 @@
+[
+  {
+    "case": "custom",
+    "infer_ms": 40.51,
+    "word_count": 32,
+    "bypassed": false,
+    "adaptive_rate_pct": 71.9,
+    "raw_bytes": 139,
+    "tier0_text_bytes": 91,
+    "tier0_zlib_bytes": 168,
+    "tier0_plus_1_text_bytes": 111,
+    "tier0_plus_1_zlib_bytes": 232,
+    "stage1_reconstructed": "WARNING Do not enter Room 302 |1 Rescue: find trapped |2 Relay: deploy node 1 basement ramp",
+    "stage2_reconstructed": "WARNING Do not enter Room 302 Tasks |1 Rescue: find trapped person window |2 Relay: deploy node 1 basement ramp",
+    "full_reconstructed": "WARNING: Do not enter Room 302. Tasks: |1 Rescue: find the trapped person near the window. |2 Relay: deploy node 1 at the basement ramp.",
+    "packets": {
+      "tier0": {
+        "tier": 0,
+        "items": [
+          [
+            0,
+            "WARNING"
+          ],
+          [
+            2,
+            "Do"
+          ],
+          [
+            3,
+            "not"
+          ],
+          [
+            4,
+            "enter"
+          ],
+          [
+            5,
+            "Room"
+          ],
+          [
+            6,
+            "302"
+          ],
+          [
+            10,
+            "|1"
+          ],
+          [
+            11,
+            "Rescue"
+          ],
+          [
+            12,
+            ":"
+          ],
+          [
+            13,
+            "find"
+          ],
+          [
+            15,
+            "trapped"
+          ],
+          [
+            21,
+            "|2"
+          ],
+          [
+            22,
+            "Relay"
+          ],
+          [
+            23,
+            ":"
+          ],
+          [
+            24,
+            "deploy"
+          ],
+          [
+            25,
+            "node"
+          ],
+          [
+            26,
+            "1"
+          ],
+          [
+            29,
+            "basement"
+          ],
+          [
+            30,
+            "ramp"
+          ]
+        ]
+      },
+      "tier1": {
+        "tier": 1,
+        "items": [
+          [
+            8,
+            "Tasks"
+          ],
+          [
+            16,
+            "person"
+          ],
+          [
+            19,
+            "window"
+          ]
+        ]
+      },
+      "tier2": {
+        "tier": 2,
+        "items": [
+          [
+            1,
+            ":"
+          ],
+          [
+            7,
+            "."
+          ],
+          [
+            9,
+            ":"
+          ],
+          [
+            14,
+            "the"
+          ],
+          [
+            17,
+            "near"
+          ],
+          [
+            18,
+            "the"
+          ],
+          [
+            20,
+            "."
+          ],
+          [
+            27,
+            "at"
+          ],
+          [
+            28,
+            "the"
+          ],
+          [
+            31,
+            "."
+          ]
+        ]
+      }
+    },
+    "tokens": [
+      {
+        "orig_pos": 0,
+        "text": "WARNING",
+        "base_prob": 0.829,
+        "final_score": 0.95,
+        "role": "critical",
+        "tier": 0
+      },
+      {
+        "orig_pos": 1,
+        "text": ":",
+        "base_prob": 0.316,
+        "final_score": 0.316,
+        "role": "normal",
+        "tier": 2
+      },
+      {
+        "orig_pos": 2,
+        "text": "Do",
+        "base_prob": 0.023,
+        "final_score": 0.95,
+        "role": "critical",
+        "tier": 0
+      },
+      {
+        "orig_pos": 3,
+        "text": "not",
+        "base_prob": 0.323,
+        "final_score": 0.95,
+        "role": "critical",
+        "tier": 0
+      },
+      {
+        "orig_pos": 4,
+        "text": "enter",
+        "base_prob": 0.978,
+        "final_score": 0.978,
+        "role": "normal",
+        "tier": 0
+      },
+      {
+        "orig_pos": 5,
+        "text": "Room",
+        "base_prob": 0.995,
+        "final_score": 0.995,
+        "role": "normal",
+        "tier": 0
+      },
+      {
+        "orig_pos": 6,
+        "text": "302",
+        "base_prob": 1.0,
+        "final_score": 1.0,
+        "role": "critical",
+        "tier": 0
+      },
+      {
+        "orig_pos": 7,
+        "text": ".",
+        "base_prob": 0.311,
+        "final_score": 0.311,
+        "role": "normal",
+        "tier": 2
+      },
+      {
+        "orig_pos": 8,
+        "text": "Tasks",
+        "base_prob": 0.923,
+        "final_score": 0.923,
+        "role": "normal",
+        "tier": 1
+      },
+      {
+        "orig_pos": 9,
+        "text": ":",
+        "base_prob": 0.307,
+        "final_score": 0.307,
+        "role": "normal",
+        "tier": 2
+      },
+      {
+        "orig_pos": 10,
+        "text": "(i)",
+        "base_prob": 0.282,
+        "final_score": 0.96,
+        "role": "struct",
+        "tier": 0
+      },
+      {
+        "orig_pos": 11,
+        "text": "Rescue",
+        "base_prob": 0.996,
+        "final_score": 0.996,
+        "role": "struct",
+        "tier": 0
+      },
+      {
+        "orig_pos": 12,
+        "text": ":",
+        "base_prob": 0.192,
+        "final_score": 0.96,
+        "role": "struct",
+        "tier": 0
+      },
+      {
+        "orig_pos": 13,
+        "text": "find",
+        "base_prob": 0.991,
+        "final_score": 0.991,
+        "role": "normal",
+        "tier": 0
+      },
+      {
+        "orig_pos": 14,
+        "text": "the",
+        "base_prob": 0.0,
+        "final_score": 0.0,
+        "role": "normal",
+        "tier": 2
+      },
+      {
+        "orig_pos": 15,
+        "text": "trapped",
+        "base_prob": 0.999,
+        "final_score": 0.999,
+        "role": "normal",
+        "tier": 0
+      },
+      {
+        "orig_pos": 16,
+        "text": "person",
+        "base_prob": 0.975,
+        "final_score": 0.975,
+        "role": "normal",
+        "tier": 1
+      },
+      {
+        "orig_pos": 17,
+        "text": "near",
+        "base_prob": 0.828,
+        "final_score": 0.828,
+        "role": "normal",
+        "tier": 2
+      },
+      {
+        "orig_pos": 18,
+        "text": "the",
+        "base_prob": 0.0,
+        "final_score": 0.0,
+        "role": "normal",
+        "tier": 2
+      },
+      {
+        "orig_pos": 19,
+        "text": "window",
+        "base_prob": 0.978,
+        "final_score": 0.978,
+        "role": "normal",
+        "tier": 1
+      },
+      {
+        "orig_pos": 20,
+        "text": ".",
+        "base_prob": 0.198,
+        "final_score": 0.198,
+        "role": "normal",
+        "tier": 2
+      },
+      {
+        "orig_pos": 21,
+        "text": "(ii)",
+        "base_prob": 0.432,
+        "final_score": 0.96,
+        "role": "struct",
+        "tier": 0
+      },
+      {
+        "orig_pos": 22,
+        "text": "Relay",
+        "base_prob": 0.998,
+        "final_score": 0.998,
+        "role": "struct",
+        "tier": 0
+      },
+      {
+        "orig_pos": 23,
+        "text": ":",
+        "base_prob": 0.224,
+        "final_score": 0.96,
+        "role": "struct",
+        "tier": 0
+      },
+      {
+        "orig_pos": 24,
+        "text": "deploy",
+        "base_prob": 0.998,
+        "final_score": 0.998,
+        "role": "normal",
+        "tier": 0
+      },
+      {
+        "orig_pos": 25,
+        "text": "node",
+        "base_prob": 0.993,
+        "final_score": 0.993,
+        "role": "normal",
+        "tier": 0
+      },
+      {
+        "orig_pos": 26,
+        "text": "1",
+        "base_prob": 0.998,
+        "final_score": 0.998,
+        "role": "critical",
+        "tier": 0
+      },
+      {
+        "orig_pos": 27,
+        "text": "at",
+        "base_prob": 0.298,
+        "final_score": 0.298,
+        "role": "normal",
+        "tier": 2
+      },
+      {
+        "orig_pos": 28,
+        "text": "the",
+        "base_prob": 0.0,
+        "final_score": 0.0,
+        "role": "normal",
+        "tier": 2
+      },
+      {
+        "orig_pos": 29,
+        "text": "basement",
+        "base_prob": 0.999,
+        "final_score": 0.999,
+        "role": "normal",
+        "tier": 0
+      },
+      {
+        "orig_pos": 30,
+        "text": "ramp",
+        "base_prob": 0.998,
+        "final_score": 0.998,
+        "role": "normal",
+        "tier": 0
+      },
+      {
+        "orig_pos": 31,
+        "text": ".",
+        "base_prob": 0.136,
+        "final_score": 0.136,
+        "role": "normal",
+        "tier": 2
+      }
+    ]
+  }
+]
