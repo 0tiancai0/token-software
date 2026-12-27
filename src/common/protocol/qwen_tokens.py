@@ -6,6 +6,7 @@ from typing import List, Sequence
 
 from tokenizers import Tokenizer
 
+from . import text_tokens
 from .text_tokens import pack_payload, unpack_payload
 
 
@@ -48,3 +49,24 @@ def unpack_ids(packet: bytes) -> List[int]:
             raise ValueError(f"无效的 Qwen 词元 ID：{token_id}")
         ids.append(token_id)
     return ids
+
+
+def pack_adaptive(text: str, tokenizer: Tokenizer) -> bytes:
+    """按整条消息选择较短且能逐字符还原的编码，同长时优先使用版本 1。"""
+    compact = text_tokens.tokenize(text)
+    ids = tokenizer.encode(text, add_special_tokens=False).ids
+    # 两种消息头等长。先比较载荷，避免较大的候选超出协议长度限制。
+    if len(ids) * ID_BYTES < len(compact):
+        # Qwen 的 NFC 规范化有时会改变输入，此时保留原始 UTF-8。
+        if tokenizer.decode(ids, skip_special_tokens=False) == text:
+            return pack_ids(ids)
+    return pack_payload(text_tokens.VERSION, compact)
+
+
+def unpack_adaptive(packet: bytes, tokenizer: Tokenizer) -> str:
+    """按消息头中的版本号选择解码器。"""
+    if not packet:
+        raise ValueError("消息头不完整")
+    if packet[0] == text_tokens.VERSION:
+        return text_tokens.unpack_text(packet)
+    return tokenizer.decode(unpack_ids(packet), skip_special_tokens=False)
