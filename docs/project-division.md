@@ -1,51 +1,26 @@
-# 项目分工
+# 团队分工与任务地图
 
-## 项目目标
+[项目首页](../README.md) · [Linear 看板](https://linear.app/aliothchen/team/TOK/overview) · [领卡和提交](collaboration.md)
 
-在弱网环境下，让两台机器人优先传输完成任务所需的 Token。发送端采集并处理数据，接收端利用收到的 Token 完成推理；信息不足时，由接收端反馈并请求补充。阶段性演示将比较 Token 传输与直接传输完整图像或音视频的效果。
+本页按任务分配代码位置。负责人、截止时间和实时状态以 Linear 为准。原始角色安排见[项目早期分工记录](planning-history.md)。
 
-## 团队分工
+## 开发入口
 
-### 硬件组
+| 方向 | 工作位置 | 验收时交给下一位同学的内容 |
+| --- | --- | --- |
+| 工程与协作 | [贡献流程](collaboration.md)、[工作流](../.github/workflows/) | 环境、命令、测试结果和 PR 链接 |
+| 文本与图片 | [文本协议](../src/common/protocol/)、[视觉编码](../src/client/tokenization/) | 固定指令和图片的 Token 数、样包、接收端回读记录 |
+| 语音与视频 | [模态适配](../src/client/tokenization/)、[视频实验](../examples/emu3_video_repro/) | 语音方案待验证。视频带原帧范围、时间戳和分组信息 |
+| 选择与传输 | [发送端](../src/client/)、[现有分级原型](../examples/emu3_video_repro/tiered_packet.py) | 两档预算下的选择、实际发送量和丢包日志 |
+| 重组、推理与反馈 | [接收端](../src/server/) | 可回读的包、任务答案或缺失组、终止条件 |
+| 硬件与实地联调 | [客户端传输](../src/client/transport/)、[服务端传输](../src/server/transport/) | 设备与上层接口说明、同场对照记录 |
 
-| 角色 | 主要职责 |
+## 按里程碑查工单
+
+| 阶段 | 工单（需团队权限） |
 | --- | --- |
-| 硬件架构负责人 | 统筹整体硬件架构，并与实验室研究生学长对接。 |
-| 软硬件接口负责人 | 将 Token 处理模块接入现有通信链路。会议纪要提出暂不修改底层通信协议。 |
-
-### 软件组
-
-| 角色 | 主要职责 |
-| --- | --- |
-| 多模态 Token 化负责人 | 统一处理文本、图像、语音、视频等输入的 Token 化。 |
-| 自适应 Token 选择负责人 | 设计弱网下的动态 Token 筛选，并根据网络状况切换传输策略。 |
-| 软件组其他成员 | 参与 Token 模块开发，并协助各部分功能联调。 |
-
-会议纪要没有明确列出上述技术角色对应的个人姓名，需由项目组后续确认。
-
-## 王彬翔的协调事项
-
-纪要将以下项目协调和资料工作列在王彬翔名下：
-
-- 统筹成员空余时间，并汇总给杨老师。
-- 整理和发布最终分工，规划阶段工作内容。
-- 同步项目资料，并在收到杨老师提供的资料和使用手册后分享给成员。
-- 协调项目群沟通和线下交流安排。
-
-纪要待办列表中部分事项已勾选，部分未勾选。完成状态以项目组当前进展为准。
-
-## 推进节奏
-
-| 阶段 | 计划重点 |
-| --- | --- |
-| 第一周 | 熟悉通信系统。 |
-| 第二周 | 熟悉 Token 软件模块并阅读相关论文。 |
-| 第三周 | 整合并部署两套系统。 |
-| 期末及考试期间 | 优先安排学业和考试，适当调整项目进度。 |
-| 寒假前 | 完成阶段性演示。 |
-
-团队每周至少进行一次线上或线下对接。演示目标是在弱网条件下验证 Token 传输能否支持任务完成，并与直接传输完整媒体数据进行比较。
-
-## 资料说明
-
-本分工整理自《智能纪要：与杨老师的项目讨论 2026年11月26日》。原纪要由 AI 生成，人员对应关系和待办状态可能不准确，执行前应与项目组核对。
+| P1 · 协作与本地基线 | [1 工作流](https://linear.app/aliothchen/issue/TOK-1) · [2 分支保护](https://linear.app/aliothchen/issue/TOK-2) · [3 分工](https://linear.app/aliothchen/issue/TOK-3) · [5 图像问答](https://linear.app/aliothchen/issue/TOK-5) · [6 论文复现](https://linear.app/aliothchen/issue/TOK-6) · [7 弱网模拟](https://linear.app/aliothchen/issue/TOK-7) · [8 整图基线](https://linear.app/aliothchen/issue/TOK-8) · [25 仓库框架](https://linear.app/aliothchen/issue/TOK-25) |
+| P2 · 多模态样包与接口 | [9 协议评审](https://linear.app/aliothchen/issue/TOK-9) · [10 图片](https://linear.app/aliothchen/issue/TOK-10) · [11 文本](https://linear.app/aliothchen/issue/TOK-11) · [12 语音](https://linear.app/aliothchen/issue/TOK-12) · [13 视频](https://linear.app/aliothchen/issue/TOK-13) |
+| P3 · 弱网选择、推理与补传 | [14 筛选](https://linear.app/aliothchen/issue/TOK-14) · [15 推理](https://linear.app/aliothchen/issue/TOK-15) · [16 补传](https://linear.app/aliothchen/issue/TOK-16) · [17 对照评测](https://linear.app/aliothchen/issue/TOK-17) |
+| P4 · 软硬件联调 | [4 设备](https://linear.app/aliothchen/issue/TOK-4) · [18 链路适配](https://linear.app/aliothchen/issue/TOK-18) · [19 双机联调](https://linear.app/aliothchen/issue/TOK-19) |
+| P5 · 展示与汇报 | [20 演示](https://linear.app/aliothchen/issue/TOK-20) · [21 视频](https://linear.app/aliothchen/issue/TOK-21) · [22 网站](https://linear.app/aliothchen/issue/TOK-22) · [23 汇报](https://linear.app/aliothchen/issue/TOK-23) · [24 论文评估](https://linear.app/aliothchen/issue/TOK-24) |

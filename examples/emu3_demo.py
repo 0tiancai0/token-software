@@ -29,7 +29,7 @@ def run(args):
         original = Packet(args.task_id, ids, grid)
         data = pack(original)
         if args.udp:
-            from examples.text_demo import udp_round_trip
+            from src.client.transport.loopback import udp_round_trip
             data = udp_round_trip(data)
             print("本机 UDP 回环收发成功")
         packet = unpack(data)

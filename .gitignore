@@ -1,4 +1,13 @@
 .venv/
+.venv-*/
+.env
+.env.*
+!.env.example
+*.pt
+*.pth
+*.ckpt
+.pytest_cache/
+.ruff_cache/
 __pycache__/
 *.py[cod]
 *.safetensors
