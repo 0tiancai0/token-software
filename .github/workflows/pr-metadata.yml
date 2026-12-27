@@ -1,0 +1,64 @@
+name: PR metadata
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+
+permissions: {}
+
+jobs:
+  metadata:
+    name: Linear issue and verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the pull request description
+        shell: python
+        run: |
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+          body = event["pull_request"].get("body") or ""
+          body = re.sub(r"<!--.*?(?:-->|$)", "", body, flags=re.DOTALL)
+          evidence = {"验证步骤": False, "验证结果": False}
+          section = None
+          fence = ""
+          has_issue = False
+
+          for line in body.splitlines():
+              marker = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+              if fence:
+                  if line.strip().startswith(fence) and not line.strip().strip(fence[0]):
+                      fence = ""
+                      continue
+              elif marker:
+                  fence = marker.group(1)
+                  continue
+              else:
+                  heading = re.match(r"^ {0,3}(#{1,6})[ \t]+(.*)$", line)
+                  if heading:
+                      if len(heading.group(1)) <= 2:
+                          section = heading.group(2).strip() if len(heading.group(1)) == 2 else None
+                      continue
+                  if line.lstrip().startswith(">"):
+                      continue
+                  if re.fullmatch(r" {0,3}Closes[ \t]+TOK-[1-9][0-9]*[ \t]*", line, re.I):
+                      has_issue = True
+                      continue
+
+              placeholder = line.strip().casefold() in {"todo", "tbd", "待填写", "待补充"}
+              if section in evidence and re.search(r"\w", line) and not placeholder:
+                  evidence[section] = True
+
+          errors = []
+          if not has_issue:
+              errors.append("请在代码块外单独写一行 Closes TOK-<实际编号>。")
+          for title, filled in evidence.items():
+              if not filled:
+                  errors.append(f"请填写 PR 正文中的「{title}」小节。")
+          if errors:
+              raise SystemExit("\n".join(errors))
+          print("已找到 TOK 工单编号、验证步骤和验证结果。")
