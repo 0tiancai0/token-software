@@ -1,0 +1,32 @@
+name: Offline protocol tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  packets:
+    name: Packet round trips (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        python: ["3.11", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run without model files or third-party modules
+        run: |
+          python -S -m examples check
+          python -S -m unittest discover -s tests/unit -p test_emu3_packet.py
+          python -S -m unittest examples.emu3_video_repro.test_video_packet
+          python -S -m unittest discover -s tests/integration

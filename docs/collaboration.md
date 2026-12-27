@@ -1,5 +1,7 @@
 # 从一张 Linear 工单到一个 GitHub PR
 
+[项目首页](../README.md) · [任务地图](project-division.md) · [复核清单](testing.md) · [团队手册](https://linear.app/aliothchen/document/tok-团队开发系统与使用指南-8b1b7f346605)
+
 在 Linear 的 **Token-Embodied MAS** 团队选择带 `TOK` 编号的工单。那里记录任务负责人、前置条件和验收标准。本仓库保存代码、公开的接口约定、测试和审查记录。
 
 ## 认领与分支

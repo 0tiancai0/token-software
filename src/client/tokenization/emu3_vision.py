@@ -24,31 +24,45 @@ def verify_file(path, expected):
         raise ValueError(f"文件校验失败：{path}")
 
 
-class VisionCodec:
-    def __init__(self, device="auto"):
+def resize_frame_aligned(image, long_edge: int = 256):
+    """图像和视频帧共享 RGB 转换与网格对齐。"""
+    from PIL import Image
+
+    if not (64 <= long_edge <= 512) or (long_edge % 8 != 0):
+        raise ValueError("long_edge 必须是 64 到 512 之间的 8 的倍数")
+    rgb = image.convert("RGB")
+    scale = long_edge / max(rgb.size)
+    target_size = tuple(max(8, round(side * scale / 8) * 8) for side in rgb.size)
+    if rgb.size == target_size:
+        return rgb
+    return rgb.resize(target_size, Image.Resampling.BICUBIC)
+
+
+class VisionBackend:
+    """图像和视频共用的模型加载及校验逻辑。"""
+
+    def __init__(self, device="auto", model_dir=MODEL_DIR):
         for name, digest in FILES.items():
-            verify_file(MODEL_DIR / name, digest)
-        os.environ.setdefault("HF_MODULES_CACHE", str(MODEL_DIR.parent / "hf_modules"))
+            verify_file(model_dir / name, digest)
+        os.environ.setdefault("HF_MODULES_CACHE", str(model_dir.parent / "hf_modules"))
         import torch
         from transformers import AutoImageProcessor, AutoModel
 
         if device == "auto":
             device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.device_str = device
         options = dict(trust_remote_code=True, local_files_only=True)
-        self.processor = AutoImageProcessor.from_pretrained(str(MODEL_DIR), use_fast=False, **options)
-        self.model = AutoModel.from_pretrained(str(MODEL_DIR), **options).eval().to(device)
+        self.processor = AutoImageProcessor.from_pretrained(str(model_dir), use_fast=False, **options)
+        self.model = AutoModel.from_pretrained(str(model_dir), **options).eval().to(device)
 
+
+class VisionCodec(VisionBackend):
     def encode(self, path, long_edge=256):
         import torch
         from PIL import Image, ImageOps
 
-        if not 64 <= long_edge <= 512 or long_edge % 8:
-            raise ValueError("长边须为 64 到 512 之间的 8 的倍数")
         with Image.open(path) as source:
-            image = ImageOps.exif_transpose(source).convert("RGB")
-        scale = long_edge / max(image.size)
-        size = tuple(max(8, round(side * scale / 8) * 8) for side in image.size)
-        image = image.resize(size, Image.Resampling.BICUBIC)
+            image = resize_frame_aligned(ImageOps.exif_transpose(source), long_edge)
         pixels = self.processor(image, do_resize=False, return_tensors="pt").pixel_values
         with torch.inference_mode():
             codes = self.model.encode(pixels.to(self.model.device))

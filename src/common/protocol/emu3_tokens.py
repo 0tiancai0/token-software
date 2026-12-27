@@ -5,8 +5,6 @@ import hashlib
 import unicodedata
 from pathlib import Path
 
-import tiktoken
-
 from .text_tokens import pack_payload, unpack_payload
 
 VERSION = 3
@@ -22,6 +20,8 @@ PATTERN = (
 
 
 def load_tokenizer(path=VOCAB_PATH):
+    import tiktoken
+
     data = path.read_bytes()
     if hashlib.sha256(data).hexdigest() != SHA256:
         raise ValueError("Emu3 词表校验失败，请检查 emu3.tiktoken")
